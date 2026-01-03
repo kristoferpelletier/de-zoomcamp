@@ -14,9 +14,9 @@ COPY pyproject.toml .python-version uv.lock ./
 RUN uv sync --locked 
 
 
-COPY pipeline.py .
+COPY ingest_data.py .
 
 #instructor doesn't like using uv and run instead adds virtual environ ment to PATH earlier
 #ENTRYPOINT ["uv", "run", "python", "pipeline.py"]
 
-ENTRYPOINT ["python", "pipeline.py"]
+ENTRYPOINT ["python", "ingest_data.py"]
